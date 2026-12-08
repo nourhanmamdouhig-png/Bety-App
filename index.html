@@ -275,6 +275,8 @@
    ========================================================= */
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0; direction:rtl}
+/* الصفحة دايماً بتسكرول بكسل على الأقل، عشان نقدر نصلّح زحزحة iOS بعد الكيبورد حتى في الصفحات القصيرة */
+body{min-height:calc(100vh + 1px)}
 /* من الشاشة الرئيسية (standalone): الصفحة ثابتة والمحتوى بيسكرول جوه #scroller (بيحل باج الكيبورد في iOS 26).
    في Safari العادي: الصفحة نفسها بتسكرول، عشان شريط Safari يصغر وميغطيش الناف بار */
 html.standalone, html.standalone body{height:100%; overflow:hidden; overscroll-behavior:none}
@@ -3009,6 +3011,13 @@ document.addEventListener('keydown', e => {
 });
 
 // السكرول بقى جوه #scroller مش الصفحة
+// iOS 26: بعد ما الكيبورد يقفل الشاشة بتفضل مزحزحة والناف بار يطلع لفوق.
+// بنحرك الصفحة بكسل واحد ونرجّعها، فالآيفون يرجّع كل حاجة مكانها (حتى في الصفحات القصيرة اللي مش بتسكرول)
+function nudgeViewport() {
+  const y = window.scrollY;
+  window.scrollTo(0, y + 1);
+  requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+}
 // بنقيس الفراغ اللي iOS 26 بيسيبه تحت في الأبلكيشن من الشاشة الرئيسية
 function fixIosGap() {
   if (!INNER_SCROLL) return;
@@ -3056,12 +3065,12 @@ function toTop() { scroller.scrollTop = 0; }
 // الكيبورد على الآيفون: بنعرف إنه مفتوح من الخانة اللي عليها الـ focus
 (() => {
   const isField = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && !['checkbox','radio','button'].includes(el.type);
-  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (visualViewport.height > innerHeight - 80) window.scrollTo(window.scrollX, window.scrollY); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (visualViewport.height > innerHeight - 80) nudgeViewport(); });
   document.addEventListener('focusin', e => { if (isField(e.target)) document.body.classList.add('kb-open'); });
   document.addEventListener('focusout', () => setTimeout(() => {
     if (isField(document.activeElement)) return;      // انتقلت لخانة تانية، الكيبورد لسه مفتوح
     document.body.classList.remove('kb-open');
-    window.scrollTo(window.scrollX, window.scrollY);   // الصفحة نفسها لازم تفضل عند الصفر؛ لو الآيفون زحزحها وقت الكيبورد بنرجّعها
+    nudgeViewport();   // الصفحة نفسها لازم تفضل عند الصفر؛ لو الآيفون زحزحها وقت الكيبورد بنرجّعها
   }, 80));
 })();
 
