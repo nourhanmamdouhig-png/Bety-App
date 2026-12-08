@@ -7,8 +7,8 @@
 <title>دفتر البيت</title>
 <meta name="theme-color" content="#6260DC">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="دفتر البيت">
@@ -1180,7 +1180,7 @@ function weekStrip() {
    ٤) كل مهمة شَرطة بتنور بحركة لما تخلصيها، والشمس بتنبض
    ٥) لما تخلصي كل حاجة: الأشعة بتلف وكونفيتي صغير */
 /* الأوضة متحضّرة كصورة مرة واحدة (الإحساس المرسوم باليد تقيل على الآيفون لو اتحسب كل مرة) */
-const ROOM_IMG = 'icons/room.webp';
+const ROOM_IMG = 'room.webp';
 let dpLast = null, dpSummary = '', dpPhase = 'noon';
 function skyPhase(h) { return h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 16.5 ? 'noon' : h >= 16.5 && h < 18.5 ? 'sunset' : 'night'; }
 function dayPath(list) {
@@ -2779,7 +2779,7 @@ function dailyReminders() {
   if (p.warranty) S.home.warranties.forEach(w => { const n = daysUntil(w.until); if (n >= 0 && n <= 60) msgs.push(`ضمان ${w.name} فاضل عليه ${num(n)} يوم`); });
   if (!msgs.length) return;
   S.lastNotif = todayStr(); save();
-  const show = r => r.showNotification('دفتر البيت', { body: msgs.join('\n'), icon: 'icons/icon-192.png', lang: 'ar', dir: 'rtl' });
+  const show = r => r.showNotification('دفتر البيت', { body: msgs.join('\n'), icon: 'icon-192.png', lang: 'ar', dir: 'rtl' });
   if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(show).catch(() => {});
   else try { new Notification('دفتر البيت', { body: msgs.join('\n'), lang: 'ar', dir: 'rtl' }); } catch (e) {}
 }

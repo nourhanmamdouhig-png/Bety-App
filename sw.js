@@ -1,8 +1,8 @@
 // Service Worker: بيحفظ ملفات التطبيق على الموبايل عشان يفتح من غير نت.
 // كل ما نرفع تعديل على GitHub، نغيّر رقم النسخة هنا.
-const CACHE = 'daftar-v10-6';
+const CACHE = 'daftar-v10-7';
 const FILES = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/room.webp'];
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './room.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
