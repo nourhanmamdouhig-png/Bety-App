@@ -283,6 +283,10 @@ html.standalone, html.standalone body{height:100%; overflow:hidden; overscroll-b
 html.standalone #scroller{position:fixed; inset:0; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior-y:contain}
 body{background:var(--bg); color:var(--ink); font-family:var(--font); font-size:var(--fs-body); line-height:1.6; -webkit-font-smoothing:antialiased}
 html.standalone body.locked #scroller, html:not(.standalone) body.locked{overflow:hidden}
+/* باج iOS 26 في الأبلكيشن من الشاشة الرئيسية: الصفحة بتطلع أقصر من الشاشة وبيفضل فراغ تحت.
+   --ios-gap = الفرق ده (بيتحسب بالـ JS)، وبننزّل بيه كل حاجة لازقة في تحت الشاشة */
+html.standalone #scroller, html.standalone .backdrop, html.standalone .dialog-backdrop, html.standalone #cook{bottom:calc(-1 * var(--ios-gap, 0px))}
+html.standalone .nav, html.standalone .sheet, html.standalone .toast{margin-bottom:calc(-1 * var(--ios-gap, 0px))}
 button,input,select{font:inherit; color:inherit}
 b,strong{font-weight:var(--fw-medium)}
 h1,h2,h3{font-weight:var(--fw-semibold)}
@@ -3002,6 +3006,16 @@ document.addEventListener('keydown', e => {
 });
 
 // السكرول بقى جوه #scroller مش الصفحة
+// بنقيس الفراغ اللي iOS 26 بيسيبه تحت في الأبلكيشن من الشاشة الرئيسية
+function fixIosGap() {
+  if (!IS_STANDALONE) return;
+  const portrait = matchMedia('(orientation: portrait)').matches;
+  const H = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  const gap = Math.max(0, Math.min(160, Math.round(H - window.innerHeight)));
+  document.documentElement.style.setProperty('--ios-gap', gap + 'px');
+}
+fixIosGap();
+['resize', 'orientationchange', 'pageshow'].forEach(ev => window.addEventListener(ev, () => setTimeout(fixIosGap, 60)));
 const scroller = IS_STANDALONE ? $('scroller') : document.scrollingElement;
 function toTop() { scroller.scrollTop = 0; }
 (IS_STANDALONE ? scroller : window).addEventListener('scroll', () => { const b = $('appbar'); if (b) b.classList.toggle('is-scrolled', scroller.scrollTop > 4); }, { passive: true });
