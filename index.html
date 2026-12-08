@@ -216,11 +216,11 @@
   --period-tag-bg: var(--neutral-100); --period-tag-fg: var(--neutral-700); --period-ico: var(--neutral-700);
 
   /* Nav bar */
-  --nav-h: 64px; --nav-radius: var(--r-pill);   /* شريط التنقل كبسولة — استثناء من سلّم الحواف */
+  --nav-h: 64px;   /* شريط تنقل ثابت تحت بعرض الشاشة (Tab bar) */
+  --nav-border: var(--neutral-100); --nav-indicator-w: 56px; --nav-indicator-h: 32px;
   --nav-bg: var(--white);
-  --nav-item-fg: var(--neutral-400);
+  --nav-item-fg: var(--neutral-500);
   --nav-item-active-bg: var(--indigo-50); --nav-item-active-fg: var(--indigo-600);
-  --nav-shadow: 0 8px 30px color-mix(in srgb, var(--indigo-900) 16%, transparent), 0 1px 3px color-mix(in srgb, var(--indigo-900) 8%, transparent);
 
   /* Input */
   --input-h: 48px; --input-radius: var(--r-lg);
@@ -677,13 +677,16 @@ select.input{appearance:none; -webkit-appearance:none}
 /* =========================================================
    Nav bar
    ========================================================= */
-.nav{position:fixed; inset-inline:0; bottom:0; z-index:10; padding-bottom:calc(var(--safe-bottom) + 10px); pointer-events:none}
-.nav-in{pointer-events:auto; height:var(--nav-h); background:var(--nav-bg); border-radius:var(--nav-radius); display:flex; align-items:center; justify-content:space-between; padding:0 8px; box-shadow:var(--nav-shadow)}
-.nav-item{height:48px; min-width:48px; border-radius:var(--r-pill); display:flex; align-items:center; justify-content:center; gap:6px; color:var(--nav-item-fg); padding:0 12px; transition:background .2s ease}
-.nav-item svg{width:22px; height:22px}
-.nav-item span{display:none; font-size:var(--fs-meta); font-weight:var(--fw-medium)}
-.nav-item[aria-current="page"]{background:var(--nav-item-active-bg); color:var(--nav-item-active-fg)}
-.nav-item[aria-current="page"] span{display:inline}
+.nav{position:fixed; inset-inline:0; bottom:0; z-index:10; background:var(--nav-bg); border-top:1px solid var(--nav-border); padding-bottom:var(--safe-bottom)}
+.nav .gutter{padding-inline:4px}
+.nav-in{height:var(--nav-h); display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); align-items:center}
+.nav-item{height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; color:var(--nav-item-fg)}
+/* المؤشر: كبسولة فاتحة ورا الأيقونة بس، والاسم تحتها دايماً ظاهر */
+.nav-item svg{box-sizing:content-box; width:22px; height:22px; padding:5px 17px; border-radius:var(--r-pill); transition:background .2s ease}
+.nav-item span{font-size:var(--fs-meta); font-weight:var(--fw-medium); white-space:nowrap}
+.nav-item[aria-current="page"]{color:var(--nav-item-active-fg)}
+.nav-item[aria-current="page"] svg{background:var(--nav-item-active-bg)}
+.nav-item[aria-current="page"] span{font-weight:var(--fw-semibold)}
 /* لما الكيبورد يفتح نخفي الناف بار زي الأبلكيشنز الحقيقية، عشان الآيفون ميطلعهوش فوق الكيبورد */
 body.kb-open .nav{opacity:0; visibility:hidden; transition:none}
 
