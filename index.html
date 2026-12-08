@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script>window.IS_STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;if(IS_STANDALONE)document.documentElement.classList.add('standalone');</script>
+<script>window.IS_STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;window.INNER_SCROLL=false;</script>
 <meta charset="utf-8">
 <!-- maximum-scale=1: عشان الآيفون ميعملش زووم لما تدوسي على خانة كتابة -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -3008,7 +3008,7 @@ document.addEventListener('keydown', e => {
 // السكرول بقى جوه #scroller مش الصفحة
 // بنقيس الفراغ اللي iOS 26 بيسيبه تحت في الأبلكيشن من الشاشة الرئيسية
 function fixIosGap() {
-  if (!IS_STANDALONE) return;
+  if (!INNER_SCROLL) return;
   const portrait = matchMedia('(orientation: portrait)').matches;
   const H = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
   const gap = Math.max(0, Math.min(160, Math.round(H - window.innerHeight)));
@@ -3016,9 +3016,9 @@ function fixIosGap() {
 }
 fixIosGap();
 ['resize', 'orientationchange', 'pageshow'].forEach(ev => window.addEventListener(ev, () => setTimeout(fixIosGap, 60)));
-const scroller = IS_STANDALONE ? $('scroller') : document.scrollingElement;
+const scroller = INNER_SCROLL ? $('scroller') : document.scrollingElement;
 function toTop() { scroller.scrollTop = 0; }
-(IS_STANDALONE ? scroller : window).addEventListener('scroll', () => { const b = $('appbar'); if (b) b.classList.toggle('is-scrolled', scroller.scrollTop > 4); }, { passive: true });
+(INNER_SCROLL ? scroller : window).addEventListener('scroll', () => { const b = $('appbar'); if (b) b.classList.toggle('is-scrolled', scroller.scrollTop > 4); }, { passive: true });
 /* اسحبي الشيت لتحت عشان تقفليه */
 (() => {
   let y0 = null, sheet = null;
@@ -3053,12 +3053,12 @@ function toTop() { scroller.scrollTop = 0; }
 // الكيبورد على الآيفون: بنعرف إنه مفتوح من الخانة اللي عليها الـ focus
 (() => {
   const isField = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') && !['checkbox','radio','button'].includes(el.type);
-  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (IS_STANDALONE && visualViewport.height > innerHeight - 80) window.scrollTo(0, 0); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (visualViewport.height > innerHeight - 80) window.scrollTo(window.scrollX, window.scrollY); });
   document.addEventListener('focusin', e => { if (isField(e.target)) document.body.classList.add('kb-open'); });
   document.addEventListener('focusout', () => setTimeout(() => {
     if (isField(document.activeElement)) return;      // انتقلت لخانة تانية، الكيبورد لسه مفتوح
     document.body.classList.remove('kb-open');
-    if (IS_STANDALONE) window.scrollTo(0, 0);   // الصفحة نفسها لازم تفضل عند الصفر؛ لو الآيفون زحزحها وقت الكيبورد بنرجّعها
+    window.scrollTo(window.scrollX, window.scrollY);   // الصفحة نفسها لازم تفضل عند الصفر؛ لو الآيفون زحزحها وقت الكيبورد بنرجّعها
   }, 80));
 })();
 
