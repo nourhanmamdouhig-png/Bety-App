@@ -1,6 +1,6 @@
 // Service Worker: بيحفظ ملفات التطبيق على الموبايل عشان يفتح من غير نت.
 // كل ما نرفع تعديل على GitHub، نغيّر رقم النسخة هنا.
-const CACHE = 'daftar-v11-3';
+const CACHE = 'daftar-v11-4';
 const FILES = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/room.webp'];
 
@@ -19,7 +19,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    // صفحات التطبيق نجيبها من النت على طول من غير كاش المتصفح، عشان التحديثات توصل فوراً
+    fetch(e.request, e.request.mode === 'navigate' || /\.(html|js|webmanifest)$/.test(new URL(e.request.url).pathname) ? { cache: 'no-store' } : {})
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
       .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
