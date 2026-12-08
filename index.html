@@ -462,6 +462,9 @@ select.input{appearance:none; -webkit-appearance:none}
 /* الهيدر فوق الرسمة: شفاف وكلامه غامق (بالليل أبيض)، ولما تسكرولي يرجع إنديجو */
 .appbar{transition:background .25s ease, box-shadow .25s ease, color .25s ease}
 .appbar.on-illu{color:var(--ink)}
+/* الهيدر بيسكرول مع الصفحة. شريط رفيع ثابت ورا ساعة الموبايل عشان الكلام ميعديش تحتها */
+body::after{content:""; position:fixed; inset:0 0 auto; height:var(--safe-top); z-index:30; background:var(--appbar-bg); pointer-events:none}
+body.home-illu::after{background:var(--butter-50)}
 .appbar.on-illu:not(.is-scrolled){background:transparent; box-shadow:none}
 /* لما تسكرولي: الهيدر بلون حيطة الرسمة (كريمي بالشَرَط اللبني) بدل البنفسجي */
 .appbar.on-illu.is-scrolled{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='40'%3E%3Cg stroke='%23A7BEF3' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M6 7l3 4M30 4l-2 4M18 22l4 1M40 26l-1 4M10 33l3-2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 46px 40px, var(--butter-50); box-shadow:0 1px 0 color-mix(in srgb, var(--butter-300) 45%, transparent), 0 8px 18px color-mix(in srgb, var(--neutral-900) 6%, transparent)}
@@ -814,7 +817,7 @@ a.icon-btn{text-decoration:none}
 .del-btn svg{width:14px; height:14px; stroke-width:3}
 .bar-done{height:36px; padding:0 14px; border-radius:var(--r-pill); background:var(--white); color:var(--indigo-600); font-weight:var(--fw-medium); font-size:var(--fs-body)}
 /* App bar — الهيدر الثابت فوق كل الصفحات (زي Navigation bar في iOS) */
-.appbar{position:sticky; top:0; z-index:20; padding-top:calc(var(--safe-top) + var(--appbar-pad-top)); padding-bottom:var(--appbar-pad-bottom); background:var(--appbar-bg); color:var(--appbar-fg); border-radius:0; box-shadow:0 6px 20px color-mix(in srgb, var(--neutral-900) 0%, transparent); transition:box-shadow .2s ease}
+.appbar{position:relative; top:0; z-index:20; padding-top:calc(var(--safe-top) + var(--appbar-pad-top)); padding-bottom:var(--appbar-pad-bottom); background:var(--appbar-bg); color:var(--appbar-fg); border-radius:0; box-shadow:0 6px 20px color-mix(in srgb, var(--neutral-900) 0%, transparent); transition:box-shadow .2s ease}
 .appbar.is-scrolled{border-radius:0 0 var(--appbar-radius) var(--appbar-radius); box-shadow:0 6px 20px color-mix(in srgb, var(--indigo-900) 22%, transparent)}
 .appbar .hello-sub{color:var(--appbar-fg-2)}
 .appbar .badge-dot{box-shadow:0 0 0 2px var(--appbar-bg)}
@@ -2858,7 +2861,7 @@ function appBar() {
 let navDir = '';
 function render() {
   $('appbar').innerHTML = appBar();
-  { const onIllu = tab === 'today' && !page && (!planDay || planDay === todayStr()); $('appbar').classList.toggle('on-illu', onIllu); $('appbar').classList.remove('is-night'); }
+  { const onIllu = tab === 'today' && !page && (!planDay || planDay === todayStr()); $('appbar').classList.toggle('on-illu', onIllu); document.body.classList.toggle('home-illu', onIllu); $('appbar').classList.remove('is-night'); }
   const _wrapHero = html => /^\s*<header class="hero/.test(html) ? html : '<header class="hero hero-min"></header>' + html;
   $('app').innerHTML = _wrapHero(page === 'settings' ? viewProfile() : page === 'warranties' ? viewWarranties() : page === 'contacts' ? viewContacts() : page === 'notifs' ? viewNotifs() : page === 'lang' ? viewLang() : page && page.startsWith('recipe:') ? viewRecipe(page.slice(7)) : page && page.startsWith('list:') ? viewList(page.slice(5)) : page ? viewCategory(page) : tab === 'today' ? viewToday() : tab === 'house' ? viewHouse() : tab === 'kitchen' ? viewKitchen() : tab === 'shopping' ? viewShopping() : viewMoney());
   if (navDir) { const app = $('app'); app.classList.remove('nav-push', 'nav-pop', 'nav-fade'); void app.offsetWidth; app.classList.add('nav-' + navDir); navDir = ''; }
